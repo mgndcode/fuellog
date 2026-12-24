@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fuel Log">
+<link rel="apple-touch-icon" id="icon">
+<title>Fuel Log</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3f1;--card:#fff;--ink:#14231f;--mute:#5d706a;--go:#00775a;--fuel:#ffc02e;--line:#cbd8d4}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1b18;--card:#182824;--ink:#eaf4f1;--mute:#98ada7;--go:#1f9d7a;--line:#2d423c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,sans-serif;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px);max-width:520px;margin:auto}
+h1{font-size:22px;margin:0 0 12px}h2{font-size:17px;margin:24px 0 8px}
+.odo{display:flex;gap:4px;justify-content:center;background:#111;padding:12px;border-radius:12px}
+.odo span{background:linear-gradient(#000,#383838 50%,#000);color:#fff;font:600 34px ui-monospace,monospace;padding:6px 7px;border-radius:4px}
+.odo small{color:var(--fuel);align-self:flex-end}
+.stats{display:flex;justify-content:space-between;margin:12px 4px}.stats b{display:block;font-size:20px}.stats div{color:var(--mute);font-size:13px}.stats b{color:var(--ink)}
+form,li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}
+select,input{display:block;width:100%;font-size:17px;padding:10px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.two{display:flex;gap:10px}.two label{flex:1;min-width:0}
+.check{display:flex;gap:8px;align-items:center}.check input{width:22px;min-height:22px;margin:0}
+button,.btn{font:600 15px -apple-system,sans-serif;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.main{width:100%;background:var(--go);border:0;color:#fff}
+ul{list-style:none;padding:0;margin:0}li{margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;border-left:5px solid var(--fuel)}
+li small{display:block;color:var(--mute)}li button{padding:8px 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#msg{min-height:20px;color:var(--go);margin:8px 0}
+select{height:48px}#clist{margin-top:8px}
+/* iPhone 13 Pro Max, 428 x 926 */
+html{-webkit-text-size-adjust:100%}
+body{max-width:428px;overflow-x:hidden;font-size:17px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+h1{font-size:28px}
+.odo span{font-size:42px;padding:8px 10px}
+.stats b{font-size:24px}
+input{-webkit-appearance:none;appearance:none;min-width:0;height:48px}
+input[type=checkbox]{-webkit-appearance:auto;appearance:auto;height:22px}
+input::-webkit-date-and-time-value{text-align:left}
+button,.btn{min-height:48px;touch-action:manipulation}
+.main{font-size:18px;min-height:54px}
+.row .btn,.row>#exp{flex:1;text-align:center;margin:0}
+li .row{flex-wrap:wrap;justify-content:flex-end}li button{flex:none}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-top:20px;padding:0 12px;font-weight:700;border:1px solid var(--line);border-radius:10px;background:var(--card);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Show";color:var(--go)}[open]>summary::after{content:"Hide"}
+dialog{width:92%;max-width:400px;max-height:85vh;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}dialog img{width:100%;margin-bottom:6px}dialog .row{margin-bottom:14px}
+.row>.btn,.row>button#exp,.row>button#allpics,.wide{flex:1 1 100%;width:100%;margin:0;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:15px;color:var(--ink);text-align:center}
+.wide{margin-bottom:10px}.wide[hidden]{display:none}
+input[type=file][hidden]{display:none}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin:4px 0}
+.thumbs button{display:block;min-height:36px;padding:4px;width:64px;font-size:12px}
+#prev>div{position:relative;padding:8px 8px 0 0}.thumbs button.x{position:absolute;top:0;right:0;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;background:#c62f2f;border:2px solid #fff;color:#fff;font-size:14px;line-height:1}
+</style>
+</head>
+<body>
+<h1>Fuel Log</h1>
+<div class="odo" id="odo"></div>
+<div class="stats">
+<div><b id="avg">–</b>km per litre</div>
+<div><b id="per">–</b>fuel cost per km</div>
+<div><b id="month">0</b>fuel this month</div>
+</div>
+<form id="f">
+<div class="two"><label>Date<input type="date" id="date" required></label>
+<label>Km reading<input id="km" type="number" inputmode="numeric" min="0" step="1" required></label></div>
+<div class="two"><label>Petrol (litres)<input id="l" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
+<label>Amount paid<input id="cost" type="number" inputmode="decimal" min="0" step="0.01" required></label></div>
+<label class="check"><input type="checkbox" id="full">I filled the tank completely</label>
+<label class="btn wide"><span id="picn">Add bill or meter photos (optional)</span><input type="file" id="pic" accept="image/*" multiple hidden></label>
+<div class="thumbs" id="prev"></div>
+<button class="main" id="save">Save fill-up</button>
+<button type="button" id="cancel" hidden>Cancel edit</button>
+</form>
+<div id="msg" role="status"></div>
+<button id="undo" hidden>Undo delete</button>
+<h2>History</h2>
+<ul id="list"></ul>
+<button type="button" id="more" class="wide" hidden></button>
+<details>
+<summary>Monthly charges</summary>
+<p id="sum"></p>
+<form id="cf">
+<label>Charge<select id="ct"><option>Parking at home</option><option>Parking outside</option><option>Insurance</option><option>Maintenance package</option><option>Other</option></select></label>
+<label id="onl" hidden>Name of charge<input id="cn" maxlength="40"></label>
+<div class="two"><label>Amount<input id="ca" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
+<label>How often<select id="cr"><option value="monthly">Every month</option><option value="yearly">Once a year</option><option value="once" selected>One time</option></select></label></div>
+<div class="two"><label>Start month<input type="month" id="cs" required></label>
+<label>End month (optional)<input type="month" id="ce"></label></div>
+<button class="main" id="csave">Save charge</button>
+<button type="button" id="ccancel" hidden>Cancel edit</button>
+</form>
+<div id="cmsg" role="status"></div>
+<ul id="clist"></ul>
+</details>
+<h2>Backup</h2>
+<div class="row"><button id="allpics">Export all photos</button><button id="exp">Export to Excel (CSV)</button>
+<label class="btn">Import CSV<input type="file" id="imp" accept=".csv,text/csv" hidden></label></div>
+<dialog id="dlg"><div id="shots"></div><button id="close">Close</button></dialog>
+<script>
+const $=id=>document.getElementById(id),KEY='fuellog-v1';
+let pending=[],data=[],edit=null,gone=null,ch=[],cedit=null;
+try{ch=JSON.parse(localStorage.getItem(KEY+'-charges'))||[]}catch(e){}
+try{data=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'-charges',JSON.stringify(ch));return true}catch(e){$('msg').textContent='Could not save on this phone. Export a backup now.';return false}};
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const n=(x,d=2)=>x.toFixed(d);
+
+let all=false;
+function render(){
+  data.sort((a,b)=>a.km-b.km||a.date.localeCompare(b.date));
+  let prev=null,litres=0,money=0,D=0,L=0,C=0;
+  const eff={};
+  for(const e of data){
+    litres+=e.l;money+=e.cost;
+    if(!e.full)continue;
+    if(prev&&e.km>prev.km){const d=e.km-prev.km;eff[e.id]=d/litres;D+=d;L+=litres;C+=money}
+    prev=e;litres=0;money=0;
+  }
+  const last=data.length?data[data.length-1].km:0;
+  $('odo').innerHTML=[...String(last).padStart(6,'0')].map(c=>`<span>${c}</span>`).join('')+'<small>km</small>';
+  $('avg').textContent=L?n(D/L,1):'–';
+  $('per').textContent=D?n(C/D):'–';
+  $('month').textContent=n(data.filter(e=>e.date.startsWith(today().slice(0,7))).reduce((s,e)=>s+e.cost,0));
+  $('more').hidden=data.length<=5;$('more').textContent=all?'Show last 5 only':`Show all (${data.length})`;
+  $('list').innerHTML=[...data].reverse().slice(0,all?data.length:5).map(e=>`<li><div><b>${e.km} km</b> on ${e.date}<small>${n(e.l)} L, paid ${n(e.cost)}${e.full?'':', part fill'}${eff[e.id]?`, ${n(eff[e.id],1)} km/L`:''}</small><div class="thumbs">${(pics[e.id]||[]).map((u,i)=>`<img src="${u}" data-p="${e.id}" alt="Photo ${i+1}, tap to view">`).join('')}</div></div><div class="row"><button data-e="${e.id}">Edit</button><button data-d="${e.id}">Delete</button></div></li>`).join('')||'<li>No fill-ups yet. Add your first one above.</li>';
+  renderCharges();
+}
+// yearly charges are spread as 1/12 per month
+const share=(c,m)=>m<c.start||(c.end&&m>c.end)?0:c.rep==='once'?(m===c.start?c.amt:0):c.rep==='yearly'?c.amt/12:c.amt;
+const esc=t=>t.replace(/[&<>"]/g,k=>'&#'+k.charCodeAt(0)+';');
+function renderCharges(){
+  const m=today().slice(0,7),other=ch.reduce((s,c)=>s+share(c,m),0),fuel=data.filter(e=>e.date.startsWith(m)).reduce((s,e)=>s+e.cost,0);
+  $('sum').innerHTML=`This month: charges ${n(other)} + fuel ${n(fuel)} = <b>${n(other+fuel)}</b>`;
+  $('clist').innerHTML=ch.map(c=>`<li><div><b>${esc(c.name)}</b><small>${n(c.amt)}, ${{monthly:'every month',yearly:'once a year',once:'one time'}[c.rep]}, from ${c.start}${c.end?' to '+c.end:''}</small></div><div class="row"><button data-e="${c.id}">Edit</button><button data-d="${c.id}">Delete</button></div></li>`).join('');
+}
+function creset(){cedit=null;$('cf').reset();$('cs').value=today().slice(0,7);$('onl').hidden=true;$('ccancel').hidden=true;$('csave').textContent='Save charge'}
+const say=t=>{$('msg').textContent=t;$('cmsg').textContent=t};
+$('ct').onchange=()=>$('onl').hidden=$('ct').value!=='Other';
+$('cf').onsubmit=ev=>{
+  ev.preventDefault();
+  const name=($('ct').value==='Other'?$('cn').value.replace(/[,\r\n]/g,' ').trim():'')||$('ct').value;
+  const c={id:cedit||Date.now(),name,amt:+$('ca').value,rep:$('cr').value,start:$('cs').value,end:$('ce').value};
+  if(c.end&&c.end<c.start){say('End month is before start month.');return}
+  const i=ch.findIndex(o=>o.id===c.id);if(i<0)ch.push(c);else ch[i]=c;
+  if(store())say('Charge saved.');
+  creset();renderCharges();
+};
+$('ccancel').onclick=creset;
+$('clist').onclick=ev=>{
+  const b=ev.target.dataset;
+  if(b.e){const c=ch.find(o=>o.id==b.e);cedit=c.id;const known=[...$('ct').options].some(o=>o.value===c.name&&o.value!=='Other');$('ct').value=known?c.name:'Other';$('cn').value=known?'':c.name;$('onl').hidden=known;$('ca').value=c.amt;$('cr').value=c.rep;$('cs').value=c.start;$('ce').value=c.end;$('ccancel').hidden=false;$('csave').textContent='Save changes';$('cf').scrollIntoView()}
+  if(b.d){const c=ch.find(o=>o.id==b.d);ch=ch.filter(o=>o!==c);store();if(cedit==b.d)creset();gone={charge:c};$('undo').hidden=false;say('Charge deleted. Undo is above History.');renderCharges()}
+};
+// photos are kept in IndexedDB (localStorage is too small for them)
+let pics={};
+const dbp=new Promise((ok,no)=>{const r=indexedDB.open('fuellog-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function putPics(id,list){
+  const db=await dbp;
+  await new Promise((ok,no)=>{const t=db.transaction('p','readwrite');t.objectStore('p').put(list,id);t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});
+  pics[id]=list;
+}
+async function loadPics(){
+  try{const db=await dbp;db.transaction('p').objectStore('p').openCursor().onsuccess=ev=>{const c=ev.target.result;if(c){pics[c.key]=c.value;c.continue()}else render()}}catch(e){}
+}
+async function shrink(f){
+  const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();
+  const k=Math.min(1,1600/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+  cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);
+  return cv.toDataURL('image/jpeg',.75);
+}
+const toFile=(u,name)=>new File([Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0))],name,{type:'image/jpeg'});
+async function send(files){
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files})}catch(e){}return}
+  for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}
+}
+const files=e=>(pics[e.id]||[]).map((u,i)=>toFile(u,`fuel-${e.date}-${e.km}km-${i+1}.jpg`));
+let shown=null;
+function show(e){
+  shown=e;
+  $('shots').innerHTML=(pics[e.id]||[]).map((u,i)=>`<img src="${u}" alt="Photo ${i+1}"><div class="row"><button data-s="${i}">Export photo</button><button data-x="${i}">Remove</button></div>`).join('');
+  if(!$('dlg').open)$('dlg').showModal();
+}
+$('close').onclick=()=>$('dlg').close();
+$('shots').onclick=async ev=>{
+  const b=ev.target.dataset;
+  if(b.s)send([files(shown)[b.s]]);
+  if(b.x&&confirm('Remove this photo?')){await putPics(shown.id,pics[shown.id].filter((_,i)=>i!=b.x));render();if(edit===shown.id)preview();if(pics[shown.id].length)show(shown);else $('dlg').close()}
+};
+$('allpics').onclick=()=>{const all=data.flatMap(files);if(all.length)send(all);else say('No photos yet.')};
+function reset(){edit=null;$('f').reset();$('picn').textContent='Add bill or meter photos (optional)';$('date').value=today();$('cancel').hidden=true;$('save').textContent='Save fill-up';if($('prev'))$('prev').innerHTML='';pending=[]}
+$('f').onsubmit=async ev=>{
+  ev.preventDefault();
+  const e={id:edit||Date.now(),date:$('date').value,km:+$('km').value,l:+$('l').value,cost:+$('cost').value,full:$('full').checked};
+  if(data.some(o=>o.id!==e.id&&((o.date<e.date&&o.km>e.km)||(o.date>e.date&&o.km<e.km)))){$('msg').textContent='That km reading does not fit your other dates. Check the date and km.';return}
+  const chosen=pending;
+  if(chosen.length){
+    $('save').disabled=true;
+    try{await putPics(e.id,[...(pics[e.id]||[]),...await Promise.all(chosen.map(shrink))])}
+    catch(x){say('Could not save the photo. Try another one.');return}
+    finally{$('save').disabled=false}
+  }
+  data=data.filter(o=>o.id!==e.id).concat(e);
+  if(store())$('msg').textContent='Fill-up saved.';
+  reset();render();
+};
+$('cancel').onclick=reset;
+$('more').onclick=()=>{all=!all;render()};
+let urls=[];
+function preview(){
+  urls.forEach(URL.revokeObjectURL);urls=pending.map(f=>URL.createObjectURL(f));
+  const box=(u,key)=>`<div><img src="${u}" alt="Attached photo"><button type="button" class="x" aria-label="Remove photo" ${key}>✕</button></div>`;
+  $('prev').innerHTML=(pics[edit]||[]).map((u,i)=>box(u,`data-old="${i}"`)).join('')+urls.map((u,i)=>box(u,`data-new="${i}"`)).join('');
+  $('picn').textContent=pending.length?'Add another photo':'Add bill or meter photos (optional)';
+}
+$('pic').onchange=()=>{pending.push(...$('pic').files);$('pic').value='';preview()};
+$('prev').onclick=async ev=>{
+  const b=ev.target.dataset;
+  if(b.new){pending.splice(+b.new,1);preview()}
+  if(b.old&&confirm('Remove this saved photo?')){await putPics(edit,pics[edit].filter((_,i)=>i!=b.old));preview();render()}
+};
+$('list').onclick=ev=>{
+  const b=ev.target.dataset;
+  if(b.p)show(data.find(o=>o.id==b.p));
+  if(b.e){const e=data.find(o=>o.id==b.e);edit=e.id;for(const k of['date','km','l','cost'])$(k).value=e[k];$('full').checked=e.full;$('cancel').hidden=false;$('save').textContent='Save changes';preview();$('f').scrollIntoView()}
+  if(b.d){gone=data.find(o=>o.id==b.d);data=data.filter(o=>o!==gone);store();if(edit==b.d)reset();$('undo').hidden=false;$('msg').textContent='Fill-up deleted.';render()}
+};
+$('undo').onclick=()=>{if(gone.charge)ch.push(gone.charge);else data.push(gone);store();$('undo').hidden=true;say('Restored.');render()};
+$('exp').onclick=async()=>{
+  const csv=['date,km,litres,amount,full,charge,repeats,until,id',...data.map(e=>[e.date,e.km,e.l,e.cost,e.full?'yes':'no','','','',e.id].join(',')),...ch.map(c=>[c.start,'','',c.amt,'',c.name,c.rep,c.end,c.id].join(','))].join('\n');
+  const file=new File([csv],`fuel-log-${today()}.csv`,{type:'text/csv'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();
+};
+$('imp').onchange=async ev=>{
+  const f=ev.target.files[0];if(!f)return;
+  let text=(await f.text()).trim();
+  // accept files re-saved with semicolons and decimal commas
+  if(text.split('\n')[0].includes(';'))text=text.replace(/(\d),(\d)/g,'$1.$2').replace(/;/g,',');
+  const [head,...lines]=text.split(/\r?\n/);
+  ev.target.value='';
+  const rows=[],cr=[],mon=/^\d{4}-\d\d$/;
+  lines.forEach((r,i)=>{const[date,km,l,cost,full,name,rp,end,old]=r.split(',');const id=+old||Date.now()+i;
+    if(name)cr.push({id,name,amt:+cost,rep:rp,start:date,end:end||''});else rows.push({id,date,km:+km,l:+l,cost:+cost,full:full!=='no'})});
+  if(!lines.length||rows.some(r=>!/^\d{4}-\d\d-\d\d$/.test(r.date)||!(r.l>0)||!(r.km>=0)||!(r.cost>=0))||cr.some(c=>!mon.test(c.start)||!(c.amt>0)||!['monthly','yearly','once'].includes(c.rep)||(c.end&&!mon.test(c.end)))){say('Import failed. Use a CSV exported from this app.');return}
+  if((data.length||ch.length)&&!confirm('Replace current entries with this file?'))return;
+  data=rows;if(head.includes('charge'))ch=cr;
+  if(store())say('Backup restored.');render();
+};
+const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
+x.fillStyle='#00775a';x.fillRect(0,0,180,180);x.font='100px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('⛽',90,95);
+$('icon').href=c.toDataURL();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+reset();creset();render();loadPics();
+</script>
+</body>
+</html>
