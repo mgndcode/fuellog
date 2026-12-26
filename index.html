@@ -99,6 +99,7 @@ input,select{height:56px;min-height:56px}
 summary{min-height:64px}
 #sum div,#bk>*{height:62px;min-height:62px!important}
 }
+.find{display:flex;gap:8px;align-items:flex-end;margin-top:8px}.find label{flex:1;min-width:0;margin:0}#list{margin-top:8px}
 </style>
 </head>
 <body>
@@ -124,6 +125,7 @@ summary{min-height:64px}
 <button id="undo" hidden>Undo delete</button>
 <details>
 <summary>Past Records</summary>
+<div class="find"><label>Find by date<input type="date" id="find"></label><button type="button" id="findx" hidden>Clear</button></div>
 <ul id="list"></ul>
 <button type="button" id="more" class="wide" hidden></button>
 </details>
@@ -172,8 +174,9 @@ function render(){
   $('avg').textContent=L?n(D/L,1):'–';
   $('per').textContent=D?n(C/D):'–';
   
-  $('more').hidden=data.length<=5;$('more').textContent=all?'Show last 5 only':`Show all (${data.length})`;
-  $('list').innerHTML=[...data].reverse().slice(0,all?data.length:5).map(e=>`<li><div><b>${e.km} km</b> on ${e.date}<small>${n(e.l)} L, cost €${n(e.cost)}${e.full?'':', part fill'}${eff[e.id]?`, ${n(eff[e.id],1)} kmpl`:''}</small><div class="thumbs">${(pics[e.id]||[]).map((u,i)=>`<img src="${u}" data-p="${e.id}" alt="Photo ${i+1}, tap to view">`).join('')}</div></div><div class="row"><button data-e="${e.id}">Edit</button><button data-d="${e.id}">Delete</button></div></li>`).join('')||'<li>No fill-ups yet. Add your first one above.</li>';
+  const day=$('find').value,recs=[...data].reverse().filter(e=>!day||e.date===day);
+  $('findx').hidden=!day;$('more').hidden=!!day||data.length<=5;$('more').textContent=all?'Show last 5 only':`Show all (${data.length})`;
+  $('list').innerHTML=recs.slice(0,all||day?recs.length:5).map(e=>`<li><div><b>${e.km} km</b> on ${e.date}<small>${n(e.l)} L, cost €${n(e.cost)}${e.full?'':', part fill'}${eff[e.id]?`, ${n(eff[e.id],1)} kmpl`:''}</small><div class="thumbs">${(pics[e.id]||[]).map((u,i)=>`<img src="${u}" data-p="${e.id}" alt="Photo ${i+1}, tap to view">`).join('')}</div></div><div class="row"><button data-e="${e.id}">Edit</button><button data-d="${e.id}">Delete</button></div></li>`).join('')||`<li>${day?'No record on this date.':'No fill-ups yet. Add your first one above.'}</li>`;
   renderCharges();
 }
 // quarterly and yearly charges are spread evenly over their months
@@ -267,6 +270,8 @@ $('f').onsubmit=async ev=>{
   reset();render();
 };
 $('cancel').onclick=reset;
+$('find').onchange=$('find').oninput=()=>render();
+$('findx').onclick=()=>{$('find').value='';render()};
 $('more').onclick=()=>{all=!all;render()};
 let urls=[];
 function preview(){
