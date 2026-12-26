@@ -87,6 +87,18 @@ summary{margin-top:14px;min-height:58px}
 #sum,#bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #sum div,#bk>*{height:56px;min-height:56px!important;width:100%;margin:0;border-radius:10px}
 #bkh small{font-size:12px;font-weight:400;color:var(--mute);margin-left:6px}
+/* spread spare height evenly */
+body{gap:6px;padding-bottom:max(calc(env(safe-area-inset-bottom) - 14px),8px)}
+h1{margin:0}#sum,.stats,summary,#bkh{margin:0}#msg{margin:0}
+.odo,.stats,#f,body>details,#bkh{margin-top:auto}
+#bkh{padding-top:0}
+.stats>div{flex:1;text-align:center}
+@media(min-height:800px){
+input,select{height:56px;min-height:56px}
+.acts>*,#att,.acts .main{height:50px;min-height:50px}
+summary{min-height:64px}
+#sum div,#bk>*{height:62px;min-height:62px!important}
+}
 </style>
 </head>
 <body>
