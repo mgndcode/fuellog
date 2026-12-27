@@ -301,8 +301,8 @@ const toFile=(u,name)=>new File([Uint8Array.from(atob(u.split(',')[1]),c=>c.char
 function lastExport(kind){
   let d={};
   try{d=JSON.parse(localStorage.getItem(KEY+'-exported'))||{}}catch(e){}
-  if(kind){d[kind]=today();try{localStorage.setItem(KEY+'-exported',JSON.stringify(d))}catch(e){}}
-  $('last').textContent=`Last export: records ${d.records||'never'}, photos ${d.photos||'never'}`;
+  if(kind){d[kind]=today();if(kind==='records')d.count=` (${data.length} fuel, ${ch.length} exp.)`;try{localStorage.setItem(KEY+'-exported',JSON.stringify(d))}catch(e){}}
+  $('last').textContent=`Last export: records ${d.records||'never'}${d.count||''}, photos ${d.photos||'never'}`;
 }
 // the date is saved only if the share sheet was not cancelled
 async function send(files,kind='photos'){
@@ -426,9 +426,9 @@ $('imp').onchange=async ev=>{
     if(name)cr.push({id,name,amt:+cost,rep:rp,start:date,end:end||''});else rows.push({id,date,km:+km,l:+l,cost:+cost,full:full!=='no'})});
   if((!lines.length&&!saved)||rows.some(r=>!/^\d{4}-\d\d-\d\d$/.test(r.date)||!(r.l>0)||!(r.km>=0)||!(r.cost>=0))||cr.some(c=>!mon.test(c.start)||!(c.amt>0)||!['monthly','quarterly','yearly','once'].includes(c.rep)||(c.end&&!mon.test(c.end)))){say('Import failed. Use a CSV exported from this app.');return}
   if((data.length||ch.length)&&!confirm('Replace current entries with this file?'))return;
-  data=rows;if(head.includes('charge'))ch=cr;
+  data=rows;if(cr.length)ch=cr; // a file without expenses keeps the ones on the phone
   if(saved){dueKeys.forEach((k,i)=>due[k]=k==='days'?+saved[i]||0:/^\d{4}-\d\d-\d\d$/.test(saved[i])?saved[i]:'');kmKeys.forEach((k,i)=>{const v=parseInt(saved[6+i]);due[k]=v>=0?v:k==='kmb'?500:''});saveDue();fillDue()}
-  if(store())say('Backup restored.');render();
+  if(store()){say('Backup restored.');alert(`Restored ${rows.length} fill-ups and ${cr.length} expenses from this file.${!cr.length&&ch.length?' Your current expenses were kept.':''}`)}render();
 };
 const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
 x.fillStyle='#00775a';x.fillRect(0,0,180,180);x.font='100px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('⛽',90,95);
