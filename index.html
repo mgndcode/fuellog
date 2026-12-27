@@ -100,14 +100,19 @@ summary{min-height:64px}
 #sum div,#bk>*{height:62px;min-height:62px!important}
 }
 .find{display:flex;gap:8px;align-items:flex-end;margin-top:8px}.find label{flex:1;min-width:0;margin:0}#list{margin-top:8px}
+#alert{background:var(--fuel);color:#111;font-weight:700;font-size:14px;border-radius:10px;padding:8px;text-align:center;margin-top:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}.box button{width:100%;margin-bottom:12px}
+@media(min-height:800px){h1{font-size:24px}summary{min-height:50px}input,select{height:48px;min-height:48px}.acts>*,#att,.acts .main{height:48px;min-height:48px}#sum div,#bk>*{height:56px;min-height:56px!important}}
 </style>
 </head>
 <body>
 <h1>Fuel Log</h1>
 <div id="sum"></div>
+<div id="alert" role="alert" hidden></div>
 <div class="odo" id="odo"></div>
 <div class="stats">
 <div><b id="avg">–</b>kmpl</div>
+<div><b id="tl">0</b>total litres</div>
 <div><b id="per">–</b>cost/km (€)</div>
 </div>
 <form id="f">
@@ -143,6 +148,19 @@ summary{min-height:64px}
 </form>
 <div id="cmsg" role="status"></div>
 <ul id="clist"></ul>
+</details>
+<details id="sv">
+<summary>Service &amp; Inspection</summary>
+<div class="box">
+<div class="two"><label>Last service<input type="date" id="sc"></label><label>Next service<input type="date" id="sn"></label></div>
+<label>Next service at km (optional)<input type="number" inputmode="numeric" min="0" id="skm"></label>
+<button type="button" data-cal="s">Add service to calendar</button>
+<div class="two"><label>Last inspection<input type="date" id="ic"></label><label>Next inspection<input type="date" id="in"></label></div>
+<label>Next inspection at km (optional)<input type="number" inputmode="numeric" min="0" id="ikm"></label>
+<button type="button" data-cal="i">Add inspection to calendar</button>
+<label>Remind me this many days before<input type="number" inputmode="numeric" id="days" min="0" max="60"></label>
+<label>Remind me this many km before<input type="number" inputmode="numeric" id="kmb" min="0"></label>
+</div>
 </details>
 <h2 id="bkh">Backup <small id="last"></small></h2>
 <div class="row" id="bk"><button id="allpics">📷 Photos</button><button id="exp">⬆️ Export</button>
@@ -184,6 +202,8 @@ const share=(c,m)=>m<c.start||(c.end&&m>c.end)?0:c.rep==='once'?(m===c.start?c.a
 const esc=t=>t.replace(/[&<>"]/g,k=>'&#'+k.charCodeAt(0)+';');
 const renamed={'Parking at home':'Home Parking','Parking outside':'Out Parking','Maintenance package':'Service & Maint.'};
 function renderCharges(){
+  showDue();
+  $('tl').textContent=n(data.reduce((t,e)=>t+e.l,0));
   ch.forEach(c=>c.name=renamed[c.name]||c.name);
   const m=today().slice(0,7),other=ch.reduce((s,c)=>s+share(c,m),0),fuel=data.filter(e=>e.date.startsWith(m)).reduce((s,e)=>s+e.cost,0);
   $('sum').innerHTML=[['Expenses',other],['Fuel',fuel],['Total',other+fuel]].map(([t,v])=>`<div>${t} this month<b>€${n(v)}</b></div>`).join('');
@@ -252,6 +272,36 @@ $('shots').onclick=async ev=>{
   if(b.x&&confirm('Remove this photo?')){await putPics(shown.id,pics[shown.id].filter((_,i)=>i!=b.x));render();if(edit===shown.id)preview();if(pics[shown.id].length)show(shown);else $('dlg').close()}
 };
 $('allpics').onclick=()=>{const all=data.flatMap(files);if(all.length)send(all);else say('No photos yet.')};
+let due={sc:'',sn:'',ic:'',in:'',days:2,skm:'',ikm:'',kmb:500};
+const kmKeys=['skm','ikm','kmb'];
+try{Object.assign(due,JSON.parse(localStorage.getItem(KEY+'-due')))}catch(e){}
+const dueKeys=['sc','sn','ic','in','days'];
+function showDue(){
+  const t=Date.parse(today());
+  const now=data.reduce((m,e)=>Math.max(m,e.km),0);
+  const msgs=[['Service',due.sn,due.skm],['Inspection',due.in,due.ikm]].flatMap(([name,d,km])=>{
+    const out=[];
+    if(d){const left=Math.round((Date.parse(d)-t)/864e5);
+      if(left<=due.days)out.push(`${name} ${left<0?'overdue since':left===0?'due today,':`due in ${left} day${left>1?'s':''},`} ${d}`)}
+    if(km&&now){const left=km-now;
+      if(left<=due.kmb)out.push(`${name} ${left<0?`overdue by ${-left} km`:left===0?'due now':`due in ${left} km`} (at ${km} km)`)}
+    return out;
+  });
+  $('alert').textContent=msgs.join(' · ');$('alert').hidden=!msgs.length;
+}
+function saveDue(){try{localStorage.setItem(KEY+'-due',JSON.stringify(due))}catch(e){say('Could not save the dates.')}showDue()}
+function fillDue(){[...dueKeys,...kmKeys].forEach(k=>$(k).value=due[k])}
+dueKeys.forEach(k=>$(k).onchange=()=>{due[k]=k==='days'?Math.max(0,parseInt($(k).value)||0):$(k).value;saveDue()});
+kmKeys.forEach(k=>$(k).onchange=()=>{const v=parseInt($(k).value);due[k]=v>=0?v:k==='kmb'?0:'';saveDue()});
+$('sv').onclick=ev=>{
+  const k=ev.target.dataset.cal;if(!k)return;
+  const d=due[k+'n'],name=k==='s'?'Car service':'Car inspection';
+  if(!d){alert('Enter the next date first.');return}
+  const day=d.replace(/-/g,''),before=due.days?`-P${due.days-1}DT15H`:'PT9H';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fuel Log//EN','BEGIN:VEVENT',`UID:fuellog-${k}-${day}`,`DTSTAMP:${day}T000000Z`,`DTSTART;VALUE=DATE:${day}`,`SUMMARY:${name}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${name}`,`TRIGGER:${before}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new File([ics],`${name}.ics`,{type:'text/calendar'}));a.download=`${name}.ics`;a.click();
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)showDue()});
 function reset(){edit=null;$('f').reset();$('picn').textContent='📎 Attach';$('date').value=today();$('cancel').hidden=true;$('save').textContent='Save';if($('prev'))$('prev').innerHTML='';pending=[]}
 $('f').onsubmit=async ev=>{
   ev.preventDefault();
@@ -294,7 +344,7 @@ $('list').onclick=ev=>{
 };
 $('undo').onclick=()=>{if(gone.charge)ch.push(gone.charge);else data.push(gone);store();$('undo').hidden=true;say('Restored.');render()};
 $('exp').onclick=async()=>{
-  const csv=['date,km,litres,amount,full,charge,repeats,until,id',...data.map(e=>[e.date,e.km,e.l,e.cost,e.full?'yes':'no','','','',e.id].join(',')),...ch.map(c=>[c.start,'','',c.amt,'',c.name,c.rep,c.end,c.id].join(','))].join('\n');
+  const csv=['date,km,litres,amount,full,charge,repeats,until,id',...data.map(e=>[e.date,e.km,e.l,e.cost,e.full?'yes':'no','','','',e.id].join(',')),...ch.map(c=>[c.start,'','',c.amt,'',c.name,c.rep,c.end,c.id].join(',')),[...dueKeys.map(k=>due[k]),'@due',...kmKeys.map(k=>due[k])].join(',')].join('\n');
   const file=new File([csv],`fuel-log-${today()}.csv`,{type:'text/csv'});
   await send([file],'records');
 };
@@ -306,18 +356,21 @@ $('imp').onchange=async ev=>{
   const [head,...lines]=text.split(/\r?\n/);
   ev.target.value='';
   const rows=[],cr=[],mon=/^\d{4}-\d\d$/;
+  const at=lines.findIndex(r=>r.split(',')[5]==='@due');
+  const saved=at<0?null:lines.splice(at,1)[0].split(',');
   lines.forEach((r,i)=>{const[date,km,l,cost,full,name,rp,end,old]=r.split(',');const id=+old||Date.now()+i;
     if(name)cr.push({id,name,amt:+cost,rep:rp,start:date,end:end||''});else rows.push({id,date,km:+km,l:+l,cost:+cost,full:full!=='no'})});
-  if(!lines.length||rows.some(r=>!/^\d{4}-\d\d-\d\d$/.test(r.date)||!(r.l>0)||!(r.km>=0)||!(r.cost>=0))||cr.some(c=>!mon.test(c.start)||!(c.amt>0)||!['monthly','quarterly','yearly','once'].includes(c.rep)||(c.end&&!mon.test(c.end)))){say('Import failed. Use a CSV exported from this app.');return}
+  if((!lines.length&&!saved)||rows.some(r=>!/^\d{4}-\d\d-\d\d$/.test(r.date)||!(r.l>0)||!(r.km>=0)||!(r.cost>=0))||cr.some(c=>!mon.test(c.start)||!(c.amt>0)||!['monthly','quarterly','yearly','once'].includes(c.rep)||(c.end&&!mon.test(c.end)))){say('Import failed. Use a CSV exported from this app.');return}
   if((data.length||ch.length)&&!confirm('Replace current entries with this file?'))return;
   data=rows;if(head.includes('charge'))ch=cr;
+  if(saved){dueKeys.forEach((k,i)=>due[k]=k==='days'?+saved[i]||0:/^\d{4}-\d\d-\d\d$/.test(saved[i])?saved[i]:'');kmKeys.forEach((k,i)=>{const v=parseInt(saved[6+i]);due[k]=v>=0?v:k==='kmb'?500:''});saveDue();fillDue()}
   if(store())say('Backup restored.');render();
 };
 const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
 x.fillStyle='#00775a';x.fillRect(0,0,180,180);x.font='100px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('⛽',90,95);
 $('icon').href=c.toDataURL();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-reset();creset();render();loadPics();lastExport();
+reset();creset();render();loadPics();lastExport();fillDue();showDue();
 </script>
 </body>
 </html>
