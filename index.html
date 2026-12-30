@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vehicle Manager">
 <link rel="apple-touch-icon" id="icon">
-<title>Vehicle Manager v1.0</title>
+<title>Vehicle Manager v2.0</title>
 <style>
 :root{color-scheme:light dark;--bg:#eef3f1;--card:#fff;--ink:#14231f;--mute:#5d706a;--go:#00775a;--fuel:#ffc02e;--line:#cbd8d4}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1b18;--card:#182824;--ink:#eaf4f1;--mute:#98ada7;--go:#1f9d7a;--line:#2d423c}}
@@ -46,7 +46,7 @@ summary{display:flex;justify-content:space-between;align-items:center;min-height
 summary::-webkit-details-marker{display:none}
 summary::after{content:"Show";color:var(--go)}[open]>summary::after{content:"Hide"}
 dialog{width:92%;max-width:400px;max-height:85vh;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}dialog img{width:100%;margin-bottom:6px}dialog .row{margin-bottom:14px}
-.row>.btn,.row>button#exp,.row>button#allpics,.wide{flex:1 1 100%;width:100%;margin:0;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:15px;color:var(--ink);text-align:center}
+.row>.btn,.row>button#exp,.wide{flex:1 1 100%;width:100%;margin:0;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:15px;color:var(--ink);text-align:center}
 .wide{margin-bottom:10px}.wide[hidden]{display:none}
 input[type=file][hidden]{display:none}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin:4px 0}
@@ -117,14 +117,42 @@ body{position:relative}#helpb{position:absolute;top:calc(env(safe-area-inset-top
 .stats,.odo+.stats{margin:0 4px}.stats b,.stats>div b{display:inline;font-size:17px;margin-right:4px}.stats>div{font-size:12px;line-height:1.2;white-space:nowrap}
 #tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}#tiles button{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;font-size:15px}#tiles span{font-size:28px;line-height:1.1}#tiles button[aria-expanded=true]{border:2px solid var(--go);color:var(--go)}
 details.panel:not([open]){display:none}#ytd{margin:0}
+.item{border-bottom:1px solid var(--line);margin-bottom:8px}.box .item>summary{margin:0;border:0;padding:4px 0;min-height:48px;background:none}.item summary small{display:block;font-weight:400;font-size:12px;color:var(--mute)}.item summary small.due{color:#d9480f;font-weight:700}.item .two label{min-width:0}.item input{font-size:15px;padding:6px}
+#sum,#bk{gap:8px}#bk{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#drive{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap}#drive b{color:var(--ink);font-size:15px}#upkm{min-height:32px;padding:4px 10px;font-size:13px;color:var(--go)}
+#logt{overflow-x:auto;margin-bottom:8px}#logt table{width:100%;border-collapse:collapse;font-size:12px}#logt th,#logt td{text-align:left;padding:6px 3px;border-bottom:1px solid var(--line);vertical-align:top}#logt small{display:block;color:var(--mute)}#logt td:first-child{white-space:nowrap}#logt button{min-height:32px;width:32px;padding:0}#logt p{color:var(--mute);font-size:13px;margin:0}.hh{font-size:16px;margin:12px 0 6px}
+.tbl{overflow-x:auto;margin-bottom:10px}.tbl table{width:100%;border-collapse:collapse;font-size:13px}.tbl th{font-size:11px;font-weight:600;color:var(--mute)}.tbl th,.tbl td{text-align:left;padding:7px 3px;border-bottom:1px solid var(--line);vertical-align:middle}.tbl small{display:block;font-size:11px;color:var(--mute)}.tbl small.soon,.tbl small.overdue{color:#d9480f;font-weight:700}.tbl p{color:var(--mute);margin:0;font-size:13px}.tbl .acts2{text-align:right;white-space:nowrap}.box .tbl button{width:auto;margin:0 0 0 4px;min-height:34px;padding:4px 9px;font-size:13px}#past>summary{min-height:40px;margin:0;font-size:14px}#job,#pop{width:92%;max-width:400px}#job h2,#pop h2{margin-top:0}#job .wide{margin:8px 0 0}#popx{margin-top:8px}
+#odos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}#odos small{display:block;font-size:12px;color:var(--mute);text-align:center;margin-bottom:3px}
+#upkm{display:block;background:none;border:0;padding:0;min-height:0;min-width:0;color:var(--ink)}
+#odos .odo{display:flex;gap:3px;padding:7px 5px;margin:0;justify-content:center}#odos .odo span{flex:1;min-width:0;max-width:30px;font-size:24px;padding:4px 0;text-align:center}#odos button .odo{border:2px solid var(--go)}
+#drive{display:block;text-align:center;font-size:13px}#drive b{font-size:22px}
+#spd{width:92%;max-width:360px}#spd h2{margin-top:0}#spd .wide{margin:8px 0 0}#sperr{color:#d9480f;font-size:14px;margin:0 0 8px}#sperr:empty{display:none}
+#drive{align-self:flex-end;width:calc(50% - 4px);white-space:nowrap}
+/* stats boxes match the "this month" boxes */
+.stats,.odo+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:auto 0 0}
+.stats>div{display:flex;flex-direction:column-reverse;justify-content:center;align-items:center;height:50px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--mute);white-space:nowrap}
+.stats>div b{display:block;font-size:17px;margin:0;color:var(--ink)}
+#ytd{margin:0}#ytd div{padding:5px 2px}@media(min-height:800px){#tiles button{min-height:88px}}
+#ytd{display:block;margin:auto 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px}#ytd table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}#ytd caption{font-size:13px;font-weight:700;color:var(--ink);padding-bottom:4px}#ytd th{font-size:11px;font-weight:400;color:var(--mute);border-bottom:1px solid var(--line);padding:2px}#ytd td{font-size:14px;font-weight:700;color:var(--ink);padding:4px 1px 1px;white-space:nowrap}#ytd th+th,#ytd td+td{border-left:1px solid var(--line)}
+@media(min-height:800px){#tiles button{min-height:78px}#tiles span{font-size:24px}}
+#ym{display:flex;justify-content:space-between;width:100%;min-height:28px;padding:2px 4px;border:0;font-size:13px;font-weight:700}#ym span{color:var(--go)}#ytd tr.mon{display:none}#ytd .open tr.mon{display:table-row}#ytd tr th:first-child{text-align:left;width:17%}#ytd td{font-size:13px;font-weight:400}#ytd tr.tot td,#ytd tr.tot th{font-weight:700;color:var(--ink);border-top:1px solid var(--line);font-size:13px}#ytd tr th+td{border-left:1px solid var(--line)}
+#help ul{margin:2px 0 8px;padding-left:18px;font-size:14px;color:var(--mute)}#help li{display:list-item;background:none;border:0;padding:0;margin:0;border-radius:0}
+.yhead{display:flex;justify-content:space-between;align-items:center;gap:8px}#ysel{width:auto;height:30px!important;min-height:30px!important;margin:0;padding:2px 6px;font-size:13px;font-weight:700}#ym{width:auto!important;color:var(--go)}
+@media(min-height:800px){#tiles button{min-height:70px}}
+#ytd{padding:4px 6px}
+#years th button{min-height:36px;padding:2px 6px;font-size:13px;color:var(--go);white-space:nowrap}#years tr.mr th,#years tr.mr td{font-weight:400;color:var(--mute);font-size:11px}#years tr.mr th{text-align:left;padding-left:8px}
+#mname{text-align:center;font-size:13px;font-weight:700;margin:0 0 -2px}
+#mrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}#mrow #mname{margin:0;text-align:left;font-size:15px}#mrow #drive{width:auto;align-self:auto;margin:0;text-align:right}#mrow #drive b{font-size:18px}
+#mrow{justify-content:center}#mrow #mname{text-align:center}#odos #selfodo{border:2px solid transparent}
 </style>
 </head>
 <body>
-<h1>Vehicle Manager v1.0</h1>
+<h1>Vehicle Manager v2.0</h1>
 <button type="button" id="helpb" aria-label="Help">?</button>
+<div id="mrow"><div id="mname"></div></div>
 <div id="sum"></div>
 <div id="alert" role="alert" hidden></div>
-<div class="odo" id="odo"></div>
+<div id="odos"><button type="button" id="upkm" aria-label="Update speedometer reading"><small>Speedometer now ✎</small><span class="odo" id="odo2"></span></button><div><small>Self driven (km)</small><div class="odo" id="selfodo"></div></div></div>
 <div class="stats">
 <div><b id="avg">–</b>kmpl</div>
 <div><b id="tl">0</b>total litres</div>
@@ -137,28 +165,26 @@ details.panel:not([open]){display:none}#ytd{margin:0}
 <label>Cost (€)<input id="cost" type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" title="A number such as 35.45" required></label></div>
 <label class="check"><input type="checkbox" id="full">Full Tank</label>
 
-<div class="thumbs" id="prev"></div>
-<div class="acts"><label class="btn" id="att"><span id="picn">📎 Attach</span><input type="file" id="pic" accept="image/*" multiple hidden></label><button class="main" id="save">Save</button></div>
+<div class="acts"><button class="main" id="save">Save</button></div>
 <button type="button" id="cancel" hidden>Cancel edit</button>
 </form>
 <div id="msg" role="status"></div>
 <button id="undo" hidden>Undo delete</button>
-<div id="tiles"><button type="button" data-t="pr" aria-expanded="false"><span>📋</span>Past Records</button><button type="button" data-t="em" aria-expanded="false"><span>💶</span>Expense Management</button><button type="button" data-t="sv" aria-expanded="false"><span>🔧</span>Service &amp; Inspection</button><button type="button" data-t="ytd" aria-expanded="false"><span>📊</span>Year to date</button></div>
+<div id="tiles"><button type="button" data-t="pr" aria-expanded="false"><span>📋</span>Records Management</button><button type="button" data-t="em" aria-expanded="false"><span>💶</span>Expense Management</button><button type="button" data-t="sv" aria-expanded="false"><span>🔧</span>Service &amp; Inspection</button><button type="button" data-t="ys" aria-expanded="false"><span>📊</span>Data History</button></div>
 <details id="pr" class="panel">
-<summary hidden>Past Records</summary>
+<summary hidden>Records Management</summary>
 <div class="find"><label>Find by date<input type="date" id="find"></label><button type="button" id="findx" hidden>Clear</button></div>
 <ul id="list"></ul>
-<button type="button" id="more" class="wide" hidden></button>
 </details>
 <details id="em" class="panel">
 <summary hidden>Expense Management</summary>
 <form id="cf">
-<label>Charge<select id="ct"><option>Home Parking</option><option>Out Parking</option><option>Insurance</option><option>Inspection</option><option>Service &amp; Maint.</option><option>Repair work</option><option>Other</option></select></label>
+<label>Charge<select id="ct"><option>Home Parking</option><option>Insurance</option><option>Inspection</option><option>Service &amp; Maint.</option><option>Repair work</option><option>Other</option></select></label>
 <label id="onl" hidden>Name of charge<input id="cn" maxlength="40"></label>
 <div class="two"><label>Amount (€)<input id="ca" type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" title="A number such as 35.45" required></label>
 <label>How often<select id="cr"><option value="once" selected>One time</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="yearly">Yearly</option></select></label></div>
-<div class="two"><label>Start month<input type="month" id="cs" required></label>
-<label>End month (optional)<input type="month" id="ce"></label></div>
+<div class="two"><label><span id="csl">Start month</span><input type="month" id="cs"><select id="csy" hidden></select></label>
+<label id="cel"><span id="cet">End month (optional)</span><input type="month" id="ce"><select id="cey" hidden></select></label></div>
 <button class="main" id="csave">Save charge</button>
 <button type="button" id="ccancel" hidden>Cancel edit</button>
 </form>
@@ -168,40 +194,65 @@ details.panel:not([open]){display:none}#ytd{margin:0}
 <details id="sv" class="panel">
 <summary hidden>Service &amp; Inspection</summary>
 <div class="box">
-<div class="two"><label>Last service<input type="date" id="sc"></label><label>Next service<input type="date" id="sn"></label></div>
-<label>Next service at km (optional)<input type="number" inputmode="numeric" min="0" id="skm"></label>
-<button type="button" data-cal="s">Add service to calendar</button>
-<div class="two"><label>Last inspection<input type="date" id="ic"></label><label>Next inspection<input type="date" id="in"></label></div>
-<label>Next inspection at km (optional)<input type="number" inputmode="numeric" min="0" id="ikm"></label>
-<button type="button" data-cal="i">Add inspection to calendar</button>
-<label>Remind me this many days before<input type="number" inputmode="numeric" id="days" min="0" max="60"></label>
-<label>Remind me this many km before<input type="number" inputmode="numeric" id="kmb" min="0"></label>
+<h3 class="hh">Reminders</h3>
+<div id="remt" class="tbl"></div>
+<div class="two"><label>Warn days before<input type="number" inputmode="numeric" min="0" id="days"></label><label>Warn km before<input type="number" inputmode="numeric" min="0" id="kmb"></label></div>
+<h3 class="hh">History</h3>
+<div id="logt" class="tbl"></div>
+<details id="past"><summary>Add an older entry</summary>
+<div class="two"><label>Date done<input type="date" id="hd"></label><label>Km<input type="number" inputmode="numeric" min="0" id="hk"></label></div>
+<label>Type<select id="ht"><option value="s">Service</option><option value="o">Oil change</option><option value="t">Transmission oil change</option><option value="i">Inspection</option><option value="x">Other</option></select></label>
+<label>Notes (optional)<input id="hn" maxlength="60"></label>
+<button type="button" id="hadd">Add to history</button>
+</details>
 </div>
 </details>
-<div id="ytd" hidden></div>
-<details id="ys">
-<summary>Yearly Summary</summary>
+<details id="ys" class="panel">
+<summary hidden>Data History</summary>
 <div class="box" id="years"></div>
 </details>
 <h2 id="bkh">Backup <small id="last"></small></h2>
-<div class="row" id="bk"><button id="allpics">📷 Photos</button><button id="exp">⬆️ Export</button>
+<div class="row" id="bk"><button id="exp">⬆️ Export</button>
 <label class="btn">⬇️ Import<input type="file" id="imp" accept=".csv,text/csv" hidden></label></div>
+<dialog id="job" aria-labelledby="jobt">
+<h2 id="jobt"></h2>
+<div id="donef"><div class="two"><label>Date done<input type="date" id="jd"></label><label>Km<input type="number" inputmode="numeric" min="0" id="jk"></label></div>
+<label>Notes (optional)<input id="jn" maxlength="60"></label><p>Next due (leave empty for none)</p></div>
+<div class="two"><label>Due date<input type="date" id="nd"></label><label>Due km<input type="number" inputmode="numeric" min="0" id="nk"></label></div>
+<button type="button" class="main" id="jsave">Save</button>
+<button type="button" class="wide" id="jcal">Add to calendar</button>
+<button type="button" class="wide" id="jclose">Cancel</button>
+</dialog>
+<dialog id="pop" aria-labelledby="popt"><h2 id="popt">Reminder</h2><div id="popm"></div><button type="button" class="main" id="popx">OK</button></dialog>
+<dialog id="spd" aria-labelledby="spdt"><h2 id="spdt">Speedometer now</h2>
+<label>Current km reading<input type="number" inputmode="numeric" id="spv"></label>
+<p id="sperr" role="alert"></p>
+<button type="button" class="main" id="spok">Save</button><button type="button" class="wide" id="spno">Cancel</button></dialog>
 <dialog id="help" aria-label="Help">
 <h2>Help</h2>
-<h3>Add fuel</h3><p>Enter date, km reading, litres and cost, then tap Save. Attach adds bill or meter photos.</p>
-<h3>kmpl and cost/km</h3><p>Tick Full Tank whenever you fill up completely. Figures appear after two full-tank fills.</p>
-<h3>Past Records</h3><p>Shows your last 5 fill-ups. Use Show all or Find by date, then Edit or Delete.</p>
-<h3>Expense Management</h3><p>Add parking, insurance, repairs and more: one time, monthly, quarterly or yearly. When a charge stops, set an End month instead of deleting it.</p>
-<h3>Service &amp; Inspection</h3><p>Enter next dates or km to get a warning. The app cannot notify you while it is closed; Add to calendar creates a date alert file.</p>
-<h3>Year to date and Yearly Summary</h3><p>Totals for this year and each past year.</p>
-<h3>Backup</h3><p>Export saves records, expenses and service dates as a CSV file. Import replaces your current data. Photos are not in the CSV, so export them separately; they cannot be imported back.</p>
-<h3>About</h3><p>Vehicle Manager<br>Version 1.0<br>Author: Murugan Arumugam</p>
+<h3>Add fuel</h3><p>Enter date, km reading, litres and cost, then tap Save. Tick Full Tank when you fill up completely.</p>
+<h3>This month</h3><p>Expenses, fuel and total for the current month.</p>
+<h3>Speedometer and self driven</h3><p>Tap Speedometer now to enter the current reading. Self driven is that reading minus 54650 km, the reading at purchase.</p>
+<h3>kmpl, total litres, cost/km</h3><p>Total litres covers all your records. kmpl and cost/km (fuel only) need two full-tank fills.</p>
+<h3>Records Management</h3><p>Shows your last 5 fill-ups. Use Find by date to reach any record, then Edit or Delete.</p>
+<h3>Expense Management</h3><p>Choose a charge and how often. One time asks for the month paid; monthly and quarterly use start and end months; yearly uses start and end years. Quarterly and yearly amounts are spread across months. When a charge stops, set an end instead of deleting it.</p>
+<h3>Service &amp; Inspection</h3><p>Tap Set to enter a due date or km. Km reminders use Speedometer now. A pop-up appears when you open the app near the date or km. Tap Done after the job to add it to History. The app cannot notify you while it is closed; Add to calendar creates a date alert file.</p>
+<h3>Data History</h3><p>Totals and kmpl for each year. Tap a year to see its months.</p>
+<h3>Backup</h3><p>Export saves fuel records, expenses, service reminders, history and the speedometer reading as a CSV file. Import replaces your data with the file’s contents, so export first.</p>
+<h3>About</h3><p>Vehicle Manager<br>Version 2.0<br>Author: Murugan Arumugam</p>
+<h3>Revision history</h3>
+<p><b>v2.0</b> (30 Dec 2026)</p><ul><li>Speedometer now and Self driven displays</li><li>Current month shown above the monthly totals</li><li>Menu buttons for Records, Expenses, Service &amp; Inspection and Data History</li><li>Service reminder table, due pop-up and history, including oil and transmission oil change</li><li>Data History with monthly split and kmpl</li><li>Expense date fields follow How often; Out Parking removed</li><li>Records Management shows the last 5, with Find by date</li><li>Photo attachments removed</li><li>Import keeps expenses if the file has none</li></ul>
+<p><b>v1.0</b> (27 Dec 2026)</p><ul><li>Fuel log with kmpl and cost/km</li><li>Expense management</li><li>Service and inspection reminders</li><li>Yearly totals</li><li>CSV export and import, bill photos</li><li>Help and About</li></ul>
 <button type="button" id="helpx">Close</button>
 </dialog>
-<dialog id="dlg"><div id="shots"></div><button id="close">Close</button></dialog>
 <script>
 const $=id=>document.getElementById(id),KEY='fuellog-v1';
-let pending=[],data=[],edit=null,gone=null,ch=[],cedit=null;
+const BUY_KM=54650; // odometer reading at purchase
+let manualKm=0;
+try{manualKm=+localStorage.getItem('fuellog-v1-km')||0}catch(e){}
+const curKm=()=>data.reduce((m,e)=>Math.max(m,e.km),manualKm);
+function setKm(v){manualKm=v;try{localStorage.setItem('fuellog-v1-km',v)}catch(e){}}
+let data=[],edit=null,gone=null,ch=[],cedit=null;
 try{ch=JSON.parse(localStorage.getItem(KEY+'-charges'))||[]}catch(e){}
 try{data=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'-charges',JSON.stringify(ch));return true}catch(e){$('msg').textContent='Could not save on this phone. Export a backup now.';return false}};
@@ -209,7 +260,6 @@ const num=id=>+$(id).value.replace(',','.');
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const n=(x,d=2)=>x.toFixed(d);
 
-let all=false;
 function render(){
   data.sort((a,b)=>a.km-b.km||a.date.localeCompare(b.date));
   let prev=null,litres=0,money=0,D=0,L=0,C=0;
@@ -220,55 +270,91 @@ function render(){
     if(prev&&e.km>prev.km){const d=e.km-prev.km;eff[e.id]=d/litres;D+=d;L+=litres;C+=money}
     prev=e;litres=0;money=0;
   }
-  const last=data.length?data[data.length-1].km:0;
-  $('odo').innerHTML=[...String(last).padStart(6,'0')].map(c=>`<span>${c}</span>`).join('')+'<small>km</small>';
+  const last=curKm();
+    
+  const drum=v=>[...String(v).padStart(6,'0')].map(c=>`<span>${c}</span>`).join('');
+  $('odo2').innerHTML=drum(last);
+  $('selfodo').innerHTML=drum(Math.max(0,last-BUY_KM));
   $('avg').textContent=L?n(D/L,1):'–';
   $('per').textContent=D?n(C/D):'–';
   
   const day=$('find').value,recs=[...data].reverse().filter(e=>!day||e.date===day);
-  $('findx').hidden=!day;$('more').hidden=!!day||data.length<=5;$('more').textContent=all?'Show last 5 only':`Show all (${data.length})`;
-  $('list').innerHTML=recs.slice(0,all||day?recs.length:5).map(e=>`<li><div><b>${e.km} km</b> on ${e.date}<small>${n(e.l)} L, cost €${n(e.cost)}${e.full?'':', part fill'}${eff[e.id]?`, ${n(eff[e.id],1)} kmpl`:''}</small><div class="thumbs">${(pics[e.id]||[]).map((u,i)=>`<img src="${u}" data-p="${e.id}" alt="Photo ${i+1}, tap to view">`).join('')}</div></div><div class="row"><button data-e="${e.id}">Edit</button><button data-d="${e.id}">Delete</button></div></li>`).join('')||`<li>${day?'No record on this date.':'No fill-ups yet. Add your first one above.'}</li>`;
+  $('findx').hidden=!day;
+  const shown=day?recs:recs.slice(0,5);
+  $('list').innerHTML=shown.map(e=>`<li><div><b>${e.km} km</b> on ${e.date}<small>${n(e.l)} L, cost €${n(e.cost)}${e.full?'':', part fill'}${eff[e.id]?`, ${n(eff[e.id],1)} kmpl`:''}</small></div><div class="row"><button data-e="${e.id}">Edit</button><button data-d="${e.id}">Delete</button></div></li>`).join('')||`<li>${day?'No record on this date.':'No fill-ups yet. Add your first one above.'}</li>`;
   renderCharges();
 }
 // quarterly and yearly charges are spread evenly over their months
 const share=(c,m)=>m<c.start||(c.end&&m>c.end)?0:c.rep==='once'?(m===c.start?c.amt:0):c.rep==='yearly'?c.amt/12:c.rep==='quarterly'?c.amt/3:c.amt;
 const esc=t=>t.replace(/[&<>"]/g,k=>'&#'+k.charCodeAt(0)+';');
 const renamed={'Parking at home':'Home Parking','Parking outside':'Out Parking','Maintenance package':'Service & Maint.'};
+const openYears=new Set();
 function renderYears(){
   const m=today().slice(0,7),now=+m.slice(0,4);
   const first=Math.min(now,...data.map(e=>+e.date.slice(0,4)),...ch.map(c=>+c.start.slice(0,4)));
+  // full-tank to full-tank stretches, dated by the fill that closes each one
+  const runs=[];let prev=null,used=0;
+  for(const e of [...data].sort((a,b)=>a.km-b.km||a.date.localeCompare(b.date))){
+    used+=e.l;
+    if(!e.full)continue;
+    if(prev&&e.km>prev.km)runs.push({date:e.date,d:e.km-prev.km,l:used});
+    prev=e;used=0;
+  }
+  const kmpl=p=>{const r=runs.filter(x=>x.date.startsWith(p)),l=r.reduce((t,x)=>t+x.l,0);return l?n(r.reduce((t,x)=>t+x.d,0)/l,1):'–'};
+  const cells=(o,l,f,p)=>`<td>${n(o)}</td><td>${n(l)}</td><td>${n(f)}</td><td>${n(o+f)}</td><td>${kmpl(p)}</td>`;
   let rows='';
   for(let y=now;y>=first;y--){
-    const yr=data.filter(e=>e.date.startsWith(y+'-')),l=yr.reduce((t,e)=>t+e.l,0),fuel=yr.reduce((t,e)=>t+e.cost,0);
-    let other=0;
-    for(let i=1;i<=(y<now?12:+m.slice(5));i++)other+=ch.reduce((t,c)=>t+share(c,`${y}-${String(i).padStart(2,'0')}`),0);
-    rows+=`<tr><th>${y}</th><td>€${n(other)}</td><td>${n(l)}</td><td>€${n(fuel)}</td><td>€${n(other+fuel)}</td></tr>`;
+    let months='',other=0,litres=0,fuel=0;
+    for(let i=1;i<=(y<now?12:+m.slice(5));i++){
+      const key=`${y}-${String(i).padStart(2,'0')}`,mr=data.filter(e=>e.date.startsWith(key));
+      const o=ch.reduce((t,c)=>t+share(c,key),0),l=mr.reduce((t,e)=>t+e.l,0),f=mr.reduce((t,e)=>t+e.cost,0);
+      other+=o;litres+=l;fuel+=f;
+      months+=`<tr class="mr"><th>${new Date(y,i-1).toLocaleString('en',{month:'short'})}</th>${cells(o,l,f,key)}</tr>`;
+    }
+    const open=openYears.has(y);
+    rows+=`<tr><th><button type="button" data-y="${y}" aria-expanded="${open}">${y} ${open?'▾':'▸'}</button></th>${cells(other,litres,fuel,y+'-')}</tr>${open?months:''}`;
   }
-  $('years').innerHTML=`<table><tr><th>Year</th><th>Expenses</th><th>Fuel L</th><th>Fuel cost</th><th>Total</th></tr>${rows}</table>`;
+  $('years').innerHTML=`<table><tr><th>Year</th><th>Exp. €</th><th>Fuel L</th><th>Fuel €</th><th>Total €</th><th>kmpl</th></tr>${rows}</table>`;
 }
 function renderCharges(){
+  $('mname').textContent=new Date(today()+'T12:00').toLocaleString('en',{month:'long',year:'numeric'});
   renderYears();
   showDue();
   $('tl').textContent=n(data.reduce((t,e)=>t+e.l,0));
   ch.forEach(c=>c.name=renamed[c.name]||c.name);
   const m=today().slice(0,7),other=ch.reduce((s,c)=>s+share(c,m),0),fuel=data.filter(e=>e.date.startsWith(m)).reduce((s,e)=>s+e.cost,0);
-  $('sum').innerHTML=[['Expenses',other],['Fuel',fuel],['Total',other+fuel]].map(([t,v])=>`<div>${t} this month<b>€${n(v)}</b></div>`).join('');
-  // year to date: 1 January up to the current month
-  const y=m.slice(0,4),yr=data.filter(e=>e.date.startsWith(y));
-  const yFuel=yr.reduce((t,e)=>t+e.cost,0),yL=yr.reduce((t,e)=>t+e.l,0);
-  let yOther=0;
-  for(let i=1;i<=+m.slice(5);i++)yOther+=ch.reduce((t,c)=>t+share(c,`${y}-${String(i).padStart(2,'0')}`),0);
-  $('ytd').innerHTML=[['YTD expenses','€'+n(yOther)],['YTD fuel',n(yL)+' L'],['YTD fuel cost','€'+n(yFuel)],['YTD total cost','€'+n(yFuel+yOther)]].map(([t,v])=>`<div class="ytd">${t}<b>${v}</b></div>`).join('');
+  $('sum').innerHTML=[['Expenses',other],['Fuel',fuel],['Total',other+fuel]].map(([t,v])=>`<div>${t}<b>€${n(v)}</b></div>`).join('');
   $('clist').innerHTML=ch.map(c=>`<li><div><b>${esc(c.name)}</b><small>€${n(c.amt)}, ${{monthly:'monthly',quarterly:'quarterly',yearly:'yearly',once:'one time'}[c.rep]}, from ${c.start}${c.end?' to '+c.end:''}</small></div><div class="row"><button data-e="${c.id}">Edit</button><button data-d="${c.id}">Delete</button></div></li>`).join('');
 }
-function creset(){cedit=null;$('cf').reset();$('cs').value=today().slice(0,7);$('onl').hidden=true;$('ccancel').hidden=true;$('csave').textContent='Save charge'}
+// one time: just the month paid; monthly and quarterly: months; yearly: years
+function freq(){
+  const r=$('cr').value,yearly=r==='yearly',once=r==='once';
+  $('cs').hidden=$('ce').hidden=yearly;$('csy').hidden=$('cey').hidden=!yearly;$('cel').hidden=once;
+  $('csl').textContent=once?'Month paid':yearly?'Start year':'Start month';
+  $('cet').textContent=yearly?'End year (optional)':'End month (optional)';
+}
+function fillYears(start,end){
+  const now=+today().slice(0,4),list=[];
+  for(let y=Math.min(now-10,+start.slice(0,4)||now);y<=now+15;y++)list.push(y);
+  const opt=sel=>list.map(y=>`<option value="${y}"${y===sel?' selected':''}>${y}</option>`).join('');
+  $('csy').innerHTML=opt(+start.slice(0,4)||now);
+  $('cey').innerHTML='<option value="">None</option>'+opt(+end.slice(0,4));
+}
+$('cr').onchange=freq;
+function creset(){cedit=null;$('cf').reset();$('cs').value=today().slice(0,7);$('onl').hidden=true;$('ccancel').hidden=true;$('csave').textContent='Save charge';fillYears($('cs').value,'');freq()}
 const say=t=>{$('msg').textContent=t;$('cmsg').textContent=t};
 $('ct').onchange=()=>$('onl').hidden=$('ct').value!=='Other';
 $('cf').onsubmit=ev=>{
   ev.preventDefault();
   if(!(num('ca')>0)){say('Amount must be more than 0.');return}
   const name=($('ct').value==='Other'?$('cn').value.replace(/[,\r\n]/g,' ').trim():'')||$('ct').value;
-  const c={id:cedit||Date.now(),name,amt:num('ca'),rep:$('cr').value,start:$('cs').value,end:$('ce').value};
+  const c={id:cedit||Date.now(),name,amt:num('ca'),rep:$('cr').value,start:$('cs').value,end:$('cr').value==='once'?'':$('ce').value};
+  if(c.rep==='yearly'){
+    // keep the original month when editing, otherwise the whole calendar year
+    const old=ch.find(o=>o.id===cedit)||{},keep=(v,y,d)=>v&&v.slice(0,4)===y?v:`${y}-${d}`;
+    c.start=keep(old.start,$('csy').value,'01');c.end=$('cey').value?keep(old.end,$('cey').value,'12'):'';
+  }
+  if(!c.start){say('Choose the month.');return}
   if(c.end&&c.end<c.start){say('End month is before start month.');return}
   const i=ch.findIndex(o=>o.id===c.id);if(i<0)ch.push(c);else ch[i]=c;
   if(store())say('Charge saved.');
@@ -277,108 +363,127 @@ $('cf').onsubmit=ev=>{
 $('ccancel').onclick=creset;
 $('clist').onclick=ev=>{
   const b=ev.target.dataset;
-  if(b.e){const c=ch.find(o=>o.id==b.e);cedit=c.id;const known=[...$('ct').options].some(o=>o.value===c.name&&o.value!=='Other');$('ct').value=known?c.name:'Other';$('cn').value=known?'':c.name;$('onl').hidden=known;$('ca').value=c.amt;$('cr').value=c.rep;$('cs').value=c.start;$('ce').value=c.end;$('ccancel').hidden=false;$('csave').textContent='Save changes';$('cf').scrollIntoView()}
-  if(b.d){const c=ch.find(o=>o.id==b.d);ch=ch.filter(o=>o!==c);store();if(cedit==b.d)creset();gone={charge:c};$('undo').hidden=false;say('Charge deleted. Undo is above Past Records.');renderCharges()}
+  if(b.e){const c=ch.find(o=>o.id==b.e);cedit=c.id;const known=[...$('ct').options].some(o=>o.value===c.name&&o.value!=='Other');$('ct').value=known?c.name:'Other';$('cn').value=known?'':c.name;$('onl').hidden=known;$('ca').value=c.amt;$('cr').value=c.rep;$('cs').value=c.start;$('ce').value=c.end;fillYears(c.start,c.end);freq();$('ccancel').hidden=false;$('csave').textContent='Save changes';$('cf').scrollIntoView()}
+  if(b.d){const c=ch.find(o=>o.id==b.d);ch=ch.filter(o=>o!==c);store();if(cedit==b.d)creset();gone={charge:c};$('undo').hidden=false;say('Charge deleted. Undo is above the buttons.');renderCharges()}
 };
-// photos are kept in IndexedDB (localStorage is too small for them)
-let pics={};
-const dbp=new Promise((ok,no)=>{const r=indexedDB.open('fuellog-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-async function putPics(id,list){
-  const db=await dbp;
-  await new Promise((ok,no)=>{const t=db.transaction('p','readwrite');t.objectStore('p').put(list,id);t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});
-  pics[id]=list;
-}
-async function loadPics(){
-  try{const db=await dbp;db.transaction('p').objectStore('p').openCursor().onsuccess=ev=>{const c=ev.target.result;if(c){pics[c.key]=c.value;c.continue()}else render()}}catch(e){}
-}
-async function shrink(f){
-  const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();
-  const k=Math.min(1,1600/Math.max(im.width,im.height)),cv=document.createElement('canvas');
-  cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);
-  return cv.toDataURL('image/jpeg',.75);
-}
-const toFile=(u,name)=>new File([Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0))],name,{type:'image/jpeg'});
 function lastExport(kind){
   let d={};
   try{d=JSON.parse(localStorage.getItem(KEY+'-exported'))||{}}catch(e){}
   if(kind){d[kind]=today();if(kind==='records')d.count=` (${data.length} fuel, ${ch.length} exp.)`;try{localStorage.setItem(KEY+'-exported',JSON.stringify(d))}catch(e){}}
-  $('last').textContent=`Last export: records ${d.records||'never'}${d.count||''}, photos ${d.photos||'never'}`;
+  $('last').textContent=`Last export: ${d.records||'never'}${d.count||''}`;
 }
-// the date is saved only if the share sheet was not cancelled
-async function send(files,kind='photos'){
-  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files})}catch(e){return}}
-  else for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}
-  lastExport(kind);
-}
-const files=e=>(pics[e.id]||[]).map((u,i)=>toFile(u,`fuel-${e.date}-${e.km}km-${i+1}.jpg`));
-let shown=null;
-function show(e){
-  shown=e;
-  $('shots').innerHTML=(pics[e.id]||[]).map((u,i)=>`<img src="${u}" alt="Photo ${i+1}"><div class="row"><button data-s="${i}">Export photo</button><button data-x="${i}">Remove</button></div>`).join('');
-  if(!$('dlg').open)$('dlg').showModal();
-}
-$('close').onclick=()=>$('dlg').close();
-$('shots').onclick=async ev=>{
-  const b=ev.target.dataset;
-  if(b.s)send([files(shown)[b.s]]);
-  if(b.x&&confirm('Remove this photo?')){await putPics(shown.id,pics[shown.id].filter((_,i)=>i!=b.x));render();if(edit===shown.id)preview();if(pics[shown.id].length)show(shown);else $('dlg').close()}
-};
-$('allpics').onclick=()=>{const all=data.flatMap(files);if(all.length)send(all);else say('No photos yet.')};
-let due={sc:'',sn:'',ic:'',in:'',days:2,skm:'',ikm:'',kmb:500};
-const kmKeys=['skm','ikm','kmb'];
+const ITEMS=[['s','Service'],['o','Oil change'],['t','Transmission oil change'],['i','Inspection']];
+const TYPES={...Object.fromEntries(ITEMS),x:'Other',p:'Tyre pressure'};
+const dateKeys=ITEMS.flatMap(([k])=>[k+'c',k+'n']),kmKeys=ITEMS.flatMap(([k])=>[k+'lk',k+'km']);
+let due={days:2,kmb:500};
+[...dateKeys,...kmKeys].forEach(k=>due[k]='');
 try{Object.assign(due,JSON.parse(localStorage.getItem(KEY+'-due')))}catch(e){}
-const dueKeys=['sc','sn','ic','in','days'];
+const clean=(k,v)=>{if(dateKeys.includes(k))return /^\d{4}-\d\d-\d\d$/.test(v)?v:'';const x=parseInt(v);return x>=0?x:k==='days'?2:k==='kmb'?500:''};
+let popped='';
+// reminder table, banner and pop-up: whichever of date or km comes first
 function showDue(){
-  const t=Date.parse(today());
-  const now=data.reduce((m,e)=>Math.max(m,e.km),0);
-  const msgs=[['Service',due.sn,due.skm],['Inspection',due.in,due.ikm]].flatMap(([name,d,km])=>{
-    const out=[];
+  const t=Date.parse(today()),now=curKm(),msgs=[],keys=[];
+  const rows=ITEMS.map(([k,name])=>{
+    const d=due[k+'n'],km=due[k+'km'];let st=d||km?'ok':'';
     if(d){const left=Math.round((Date.parse(d)-t)/864e5);
-      if(left<=due.days)out.push(`${name} ${left<0?'overdue since':left===0?'due today,':`due in ${left} day${left>1?'s':''},`} ${d}`)}
+      if(left<=due.days){st=left<0?'overdue':'soon';msgs.push(`${name}: ${left<0?'overdue since':left===0?'due today,':`due in ${left} day${left>1?'s':''},`} ${d}`)}}
     if(km&&now){const left=km-now;
-      if(left<=due.kmb)out.push(`${name} ${left<0?`overdue by ${-left} km`:left===0?'due now':`due in ${left} km`} (at ${km} km)`)}
-    return out;
+      if(left<=due.kmb){st=left<0||st==='overdue'?'overdue':'soon';msgs.push(`${name}: ${left<0?`overdue by ${-left} km`:left===0?'due now':`due in ${left} km`} (at ${km} km)`)}}
+    if(st==='soon'||st==='overdue')keys.push(k+st);
+    const label={ok:'OK',soon:'Due soon',overdue:'Overdue','':'Not set'}[st];
+    return `<tr><td>${name}<small class="${st}">${label}</small></td><td>${d||'–'}<small>${km?km+' km':'–'}</small></td><td class="acts2"><button type="button" data-set="${k}">Set</button><button type="button" data-done="${k}">Done</button></td></tr>`;
   });
+  $('remt').innerHTML=`<table><tr><th>Type</th><th>Due date / km</th><th></th></tr>${rows.join('')}</table>`;
   $('alert').textContent=msgs.join(' · ');$('alert').hidden=!msgs.length;
+  // pop up once for each new due item, not on every change
+  const fresh=keys.some(k=>!popped.includes(k));popped=keys.join();
+  if(fresh&&!$('job').open){$('popm').innerHTML=msgs.map(m=>`<p>${m}</p>`).join('');if(!$('pop').open)$('pop').showModal()}
 }
+$('popx').onclick=()=>$('pop').close();
 function saveDue(){try{localStorage.setItem(KEY+'-due',JSON.stringify(due))}catch(e){say('Could not save the dates.')}showDue()}
-function fillDue(){[...dueKeys,...kmKeys].forEach(k=>$(k).value=due[k])}
-dueKeys.forEach(k=>$(k).onchange=()=>{due[k]=k==='days'?Math.max(0,parseInt($(k).value)||0):$(k).value;saveDue()});
-kmKeys.forEach(k=>$(k).onchange=()=>{const v=parseInt($(k).value);due[k]=v>=0?v:k==='kmb'?0:'';saveDue()});
-$('sv').onclick=ev=>{
-  const k=ev.target.dataset.cal;if(!k)return;
-  const d=due[k+'n'],name=k==='s'?'Car service':'Car inspection';
-  if(!d){alert('Enter the next date first.');return}
+function fillDue(){$('days').value=due.days;$('kmb').value=due.kmb}
+['days','kmb'].forEach(k=>$(k).onchange=()=>{due[k]=clean(k,$(k).value);saveDue();fillDue()});
+// history
+let log=null;
+try{log=JSON.parse(localStorage.getItem(KEY+'-log'))}catch(e){}
+function saveLog(){try{localStorage.setItem(KEY+'-log',JSON.stringify(log))}catch(e){alert('Could not save the history.')}}
+if(!log){log=ITEMS.filter(([k])=>due[k+'c']).map(([k],i)=>({id:Date.now()+i,date:due[k+'c'],type:k,km:due[k+'lk'],note:''}));saveLog()}
+function renderLog(){
+  log.sort((a,b)=>b.date.localeCompare(a.date)||b.km-a.km);
+  $('logt').innerHTML=log.length?`<table><tr><th>Date</th><th>Type</th><th>Km</th><th></th></tr>${log.map(h=>`<tr><td>${h.date}</td><td>${TYPES[h.type]||'Other'}${h.note?`<small>${esc(h.note)}</small>`:''}</td><td>${h.km===''?'–':h.km}</td><td><button type="button" aria-label="Delete entry" data-h="${h.id}">✕</button></td></tr>`).join('')}</table>`:'<p>No history yet.</p>';
+}
+function addLog(date,type,km,note){
+  log.push({id:Date.now(),date,type,km,note:note.replace(/[,;\r\n]/g,' ').trim()});saveLog();renderLog();
+  if(type!=='x'&&date>=due[type+'c']){due[type+'c']=date;due[type+'lk']=km}
+}
+// one window for setting a reminder or marking a job done
+let job=null;
+function openJob(k,done){
+  job={k,done};
+  $('jobt').textContent=(done?'Done: ':'Reminder: ')+TYPES[k];
+  $('donef').hidden=!done;$('jcal').hidden=done;
+  $('jd').value=today();$('jk').value=curKm()||'';$('jn').value='';
+  $('nd').value=done?'':due[k+'n'];$('nk').value=done?'':due[k+'km'];
+  $('job').showModal();
+}
+$('jclose').onclick=()=>$('job').close();
+$('jsave').onclick=()=>{
+  const{k,done}=job;
+  if(done){
+    const date=$('jd').value,km=$('jk').value;
+    if(!date||km===''){alert('Enter the date and km.');return}
+    addLog(date,k,+km,$('jn').value);
+    if(+km>curKm())setKm(+km);
+  }
+  due[k+'n']=$('nd').value;due[k+'km']=clean(k+'km',$('nk').value);
+  $('job').close();saveDue();render();
+};
+$('jcal').onclick=()=>{
+  const d=$('nd').value,name='Car '+TYPES[job.k];
+  if(!d){alert('Enter the due date first.');return}
   const day=d.replace(/-/g,''),before=due.days?`-P${due.days-1}DT15H`:'PT9H';
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fuel Log//EN','BEGIN:VEVENT',`UID:fuellog-${k}-${day}`,`DTSTAMP:${day}T000000Z`,`DTSTART;VALUE=DATE:${day}`,`SUMMARY:${name}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${name}`,`TRIGGER:${before}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fuel Log//EN','BEGIN:VEVENT',`UID:fuellog-${job.k}-${day}`,`DTSTAMP:${day}T000000Z`,`DTSTART;VALUE=DATE:${day}`,`SUMMARY:${name}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${name}`,`TRIGGER:${before}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new File([ics],`${name}.ics`,{type:'text/calendar'}));a.download=`${name}.ics`;a.click();
 };
+$('sv').onclick=ev=>{
+  const b=ev.target.dataset;
+  if(b.set)openJob(b.set,false);
+  if(b.done)openJob(b.done,true);
+  if(b.h&&confirm('Delete this history entry?')){log=log.filter(h=>h.id!=b.h);saveLog();renderLog()}
+};
+$('hadd').onclick=()=>{
+  const date=$('hd').value,km=$('hk').value;
+  if(!date||km===''){alert('Enter the date and km.');return}
+  addLog(date,$('ht').value,+km,$('hn').value);saveDue();
+  $('hd').value=today();$('hk').value='';$('hn').value='';
+};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)showDue()});
-function reset(){edit=null;$('f').reset();$('picn').textContent='📎 Attach';$('date').value=today();$('cancel').hidden=true;$('save').textContent='Save';if($('prev'))$('prev').innerHTML='';pending=[]}
+function reset(){edit=null;$('f').reset();$('date').value=today();$('cancel').hidden=true;$('save').textContent='Save';}
 $('f').onsubmit=async ev=>{
   ev.preventDefault();
   if(!(num('l')>0)){say('Petrol litres must be more than 0.');return}
   const e={id:edit||Date.now(),date:$('date').value,km:+$('km').value,l:num('l'),cost:num('cost'),full:$('full').checked};
   if(data.some(o=>o.id!==e.id&&((o.date<e.date&&o.km>e.km)||(o.date>e.date&&o.km<e.km)))){$('msg').textContent='That km reading does not fit your other dates. Check the date and km.';return}
-  const chosen=pending;
-  if(chosen.length){
-    $('save').disabled=true;
-    try{await putPics(e.id,[...(pics[e.id]||[]),...await Promise.all(chosen.map(shrink))])}
-    catch(x){say('Could not save the photo. Try another one.');return}
-    finally{$('save').disabled=false}
-  }
   data=data.filter(o=>o.id!==e.id).concat(e);
   if(store())$('msg').textContent='Fill-up saved.';
   reset();render();
 };
 $('cancel').onclick=reset;
+$('years').onclick=ev=>{const y=+ev.target.dataset.y;if(y){openYears.has(y)?openYears.delete(y):openYears.add(y);renderYears()}};
+$('upkm').onclick=()=>{$('spv').value=curKm()||'';$('sperr').textContent='';$('spd').showModal()};
+$('spno').onclick=()=>$('spd').close();
+$('spok').onclick=()=>{
+  const v=Number($('spv').value.trim()),low=data.reduce((m,e)=>Math.max(m,e.km),BUY_KM);
+  if(!Number.isInteger(v)||v<low){$('sperr').textContent=`Enter a whole number of ${low} km or more.`;return}
+  setKm(v);$('spd').close();render();
+};
 // one panel open at a time; tapping the same button closes it
 $('tiles').onclick=ev=>{
   const b=ev.target.closest('button');if(!b)return;
   const open=b.getAttribute('aria-expanded')!=='true';
   for(const t of $('tiles').children){
     const on=open&&t===b,p=$(t.dataset.t);t.setAttribute('aria-expanded',on);
-    if(t.dataset.t==='ytd')p.hidden=!on;else p.open=on;
+    p.open=on;
   }
   if(open)$(b.dataset.t).scrollIntoView({block:'nearest',behavior:'smooth'});
 };
@@ -386,31 +491,18 @@ $('helpb').onclick=()=>{$('help').showModal();$('help').scrollTop=0};
 $('helpx').onclick=()=>$('help').close();
 $('find').onchange=$('find').oninput=()=>render();
 $('findx').onclick=()=>{$('find').value='';render()};
-$('more').onclick=()=>{all=!all;render()};
-let urls=[];
-function preview(){
-  urls.forEach(URL.revokeObjectURL);urls=pending.map(f=>URL.createObjectURL(f));
-  const box=(u,key)=>`<div><img src="${u}" alt="Attached photo"><button type="button" class="x" aria-label="Remove photo" ${key}>✕</button></div>`;
-  $('prev').innerHTML=(pics[edit]||[]).map((u,i)=>box(u,`data-old="${i}"`)).join('')+urls.map((u,i)=>box(u,`data-new="${i}"`)).join('');
-  $('picn').textContent='📎 Attach';
-}
-$('pic').onchange=()=>{pending.push(...$('pic').files);$('pic').value='';preview()};
-$('prev').onclick=async ev=>{
-  const b=ev.target.dataset;
-  if(b.new){pending.splice(+b.new,1);preview()}
-  if(b.old&&confirm('Remove this saved photo?')){await putPics(edit,pics[edit].filter((_,i)=>i!=b.old));preview();render()}
-};
 $('list').onclick=ev=>{
   const b=ev.target.dataset;
-  if(b.p)show(data.find(o=>o.id==b.p));
-  if(b.e){const e=data.find(o=>o.id==b.e);edit=e.id;for(const k of['date','km','l','cost'])$(k).value=e[k];$('full').checked=e.full;$('cancel').hidden=false;$('save').textContent='Save';preview();$('f').scrollIntoView()}
+  if(b.e){const e=data.find(o=>o.id==b.e);edit=e.id;for(const k of['date','km','l','cost'])$(k).value=e[k];$('full').checked=e.full;$('cancel').hidden=false;$('save').textContent='Save';$('f').scrollIntoView()}
   if(b.d){gone=data.find(o=>o.id==b.d);data=data.filter(o=>o!==gone);store();if(edit==b.d)reset();$('undo').hidden=false;$('msg').textContent='Fill-up deleted.';render()}
 };
 $('undo').onclick=()=>{if(gone.charge)ch.push(gone.charge);else data.push(gone);store();$('undo').hidden=true;say('Restored.');render()};
 $('exp').onclick=async()=>{
-  const csv=['date,km,litres,amount,full,charge,repeats,until,id',...data.map(e=>[e.date,e.km,e.l,e.cost,e.full?'yes':'no','','','',e.id].join(',')),...ch.map(c=>[c.start,'','',c.amt,'',c.name,c.rep,c.end,c.id].join(',')),[...dueKeys.map(k=>due[k]),'@due',...kmKeys.map(k=>due[k])].join(',')].join('\n');
+  const csv=['date,km,litres,amount,full,charge,repeats,until,id',...data.map(e=>[e.date,e.km,e.l,e.cost,e.full?'yes':'no','','','',e.id].join(',')),...ch.map(c=>[c.start,'','',c.amt,'',c.name,c.rep,c.end,c.id].join(',')),...ITEMS.map(([k])=>[due[k+'c'],due[k+'n'],due[k+'lk'],due[k+'km'],k,'@item','','',''].join(',')),[due.sc,due.sn,due.ic,due.in,due.days,'@due',due.skm,due.ikm,due.kmb].join(','),['',manualKm,'','','','@km','','',''].join(','),...log.map(h=>[h.date,h.km,'','',h.type,'@log',h.note,'',h.id].join(','))].join('\n');
   const file=new File([csv],`fuel-log-${today()}.csv`,{type:'text/csv'});
-  await send([file],'records');
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){return}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click()}
+  lastExport('records');
 };
 $('imp').onchange=async ev=>{
   const f=ev.target.files[0];if(!f)return;
@@ -420,21 +512,31 @@ $('imp').onchange=async ev=>{
   const [head,...lines]=text.split(/\r?\n/);
   ev.target.value='';
   const rows=[],cr=[],mon=/^\d{4}-\d\d$/;
-  const at=lines.findIndex(r=>r.split(',')[5]==='@due');
-  const saved=at<0?null:lines.splice(at,1)[0].split(',');
+  // service rows: "@due" holds reminder settings (and older service dates), "@item" one row per job
+  const extra=lines.map(r=>r.split(',')).filter(c=>c[5]==='@due'||c[5]==='@item');
+  for(let i=lines.length-1;i>=0;i--)if(['@due','@item'].includes(lines[i].split(',')[5]))lines.splice(i,1);
+  const hist=lines.map(r=>r.split(',')).filter(c=>c[5]==='@log');
+  for(let i=lines.length-1;i>=0;i--)if(lines[i].split(',')[5]==='@log')lines.splice(i,1);
+  const odo=lines.find(r=>r.split(',')[5]==='@km');
+  if(odo)lines.splice(lines.indexOf(odo),1);
+  const saved=extra.find(c=>c[5]==='@due'),jobs=extra.filter(c=>c[5]==='@item');
   lines.forEach((r,i)=>{const[date,km,l,cost,full,name,rp,end,old]=r.split(',');const id=+old||Date.now()+i;
     if(name)cr.push({id,name,amt:+cost,rep:rp,start:date,end:end||''});else rows.push({id,date,km:+km,l:+l,cost:+cost,full:full!=='no'})});
   if((!lines.length&&!saved)||rows.some(r=>!/^\d{4}-\d\d-\d\d$/.test(r.date)||!(r.l>0)||!(r.km>=0)||!(r.cost>=0))||cr.some(c=>!mon.test(c.start)||!(c.amt>0)||!['monthly','quarterly','yearly','once'].includes(c.rep)||(c.end&&!mon.test(c.end)))){say('Import failed. Use a CSV exported from this app.');return}
   if((data.length||ch.length)&&!confirm('Replace current entries with this file?'))return;
   data=rows;if(cr.length)ch=cr; // a file without expenses keeps the ones on the phone
-  if(saved){dueKeys.forEach((k,i)=>due[k]=k==='days'?+saved[i]||0:/^\d{4}-\d\d-\d\d$/.test(saved[i])?saved[i]:'');kmKeys.forEach((k,i)=>{const v=parseInt(saved[6+i]);due[k]=v>=0?v:k==='kmb'?500:''});saveDue();fillDue()}
+  if(saved){const put=(k,v)=>due[k]=clean(k,v||'');put('sc',saved[0]);put('sn',saved[1]);put('ic',saved[2]);put('in',saved[3]);put('days',saved[4]);put('skm',saved[6]);put('ikm',saved[7]);put('kmb',saved[8])}
+  for(const c of jobs){const k=c[4];if(ITEMS.some(i=>i[0]===k))['c','n','lk','km'].forEach((f,i)=>due[k+f]=clean(k+f,c[i]||''))}
+  if(saved){saveDue();fillDue()}
+  if(hist.length){log=hist.filter(c=>/^\d{4}-\d\d-\d\d$/.test(c[0])).map((c,i)=>({id:+c[8]||Date.now()+i,date:c[0],km:c[1]===''?'':+c[1]||0,type:TYPES[c[4]]?c[4]:'x',note:c[6]||''}));saveLog();renderLog()}
+  if(odo)setKm(+odo.split(',')[1]||0);
   if(store()){say('Backup restored.');alert(`Restored ${rows.length} fill-ups and ${cr.length} expenses from this file.${!cr.length&&ch.length?' Your current expenses were kept.':''}`)}render();
 };
 const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
 x.fillStyle='#00775a';x.fillRect(0,0,180,180);x.font='100px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('⛽',90,95);
 $('icon').href=c.toDataURL();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-reset();creset();render();loadPics();lastExport();fillDue();showDue();
+reset();creset();render();lastExport();fillDue();showDue();renderLog();$('hd').value=today();
 </script>
 </body>
 </html>
